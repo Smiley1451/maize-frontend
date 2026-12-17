@@ -2,23 +2,23 @@
   "rewrites": [
     {
       "source": "/api/v1/:path*",
-      "destination": "https://preposterous-luetta-nonspecifically.ngrok-free.dev/api/v1/:path*"
+      "destination": "https://maize-24el.onrender.com/api/v1/:path*"
     },
     {
       "source": "/health",
-      "destination": "https://preposterous-luetta-nonspecifically.ngrok-free.dev/health"
+      "destination": "https://maize-24el.onrender.com/health"
     },
     {
       "source": "/ready",
-      "destination": "https://preposterous-luetta-nonspecifically.ngrok-free.dev/ready"
+      "destination": "https://maize-24el.onrender.com/ready"
     },
     {
       "source": "/docs",
-      "destination": "https://preposterous-luetta-nonspecifically.ngrok-free.dev/docs"
+      "destination": "https://maize-24el.onrender.com/docs"
     },
     {
       "source": "/openapi.json",
-      "destination": "https://preposterous-luetta-nonspecifically.ngrok-free.dev/openapi.json"
+      "destination": "https://maize-24el.onrender.com/openapi.json"
     },
     {
       "source": "/(.*)",

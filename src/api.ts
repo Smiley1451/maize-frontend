@@ -25,7 +25,7 @@ export interface ChatResponse {
     confidence?: number;
 }
 
-export const DEFAULT_NGROK_BACKEND = 'https://preposterous-luetta-nonspecifically.ngrok-free.dev'
+export const DEFAULT_NGROK_BACKEND = 'https://maize-24el.onrender.com'
 const apiBase = (import.meta.env.VITE_API_BASE_URL || DEFAULT_NGROK_BACKEND).replace(/\/$/, '')
 const assistantBase = (import.meta.env.VITE_ASSISTANT_BASE_URL || apiBase).replace(/\/$/, '')
 
@@ -33,13 +33,12 @@ export const backendHost = (() => {
     try {
         return new URL(apiBase).host
     } catch {
-        return 'ngrok-free.dev'
+        return 'maize-24el.onrender.com'
     }
 })()
 
 async function request<T = any>(base: string, path: string, init: RequestInit = {}): Promise<T> {
     const headers = new Headers(init.headers)
-    headers.set('ngrok-skip-browser-warning', '1')
     const key = import.meta.env.VITE_API_KEY
     if (key && base === apiBase) headers.set('X-API-Key', key)
     if (init.body && !(init.body instanceof FormData) && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
@@ -47,7 +46,7 @@ async function request<T = any>(base: string, path: string, init: RequestInit = 
     try {
         response = await fetch(`${base}${path}`, {...init, headers})
     } catch {
-        throw new Error(`Cannot reach backend at ${base}. Check that the ngrok tunnel is online.`)
+        throw new Error(`Cannot reach backend at ${base}. Check that the Render backend is online.`)
     }
     const body = await response.text()
     let data: any

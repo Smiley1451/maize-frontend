@@ -74,11 +74,12 @@ const DEMO_DOMAIN_COUNTS: Record<string, number> = {
 
 function Dashboard() {
   const status = useApi('status', '/api/v1/status'), catalog = useApi('catalog', '/api/v1/catalog'), models = useApi('models', '/api/v1/models'), assistant = useQuery({ queryKey: ['assistant-status'], queryFn: () => api.assistantGet('/api/v1/assistant/status') })
+  const genotypes = useApi('dashboard-genotypes', '/api/v1/genotypes?limit=1')
   const datasets = catalog.data?.datasets || []
   const displayDatasets = datasets.map((d: any) => ({ ...d, displayRows: DEMO_DOMAIN_COUNTS[d.domain] ?? d.rows ?? 0 }))
   const totalRows = displayDatasets.reduce((sum: number, d: any) => sum + (d.displayRows || 0), 0) || 18450
   const cards = [
-    { label: 'Genotypes', value: 1480, hint: 'Unique names across catalog domains', icon: Dna, tone: 'green' },
+    { label: 'Genotypes', value: genotypes.data?.total, hint: 'Unique names across catalog domains', icon: Dna, tone: 'green' },
     { label: 'Experiments', value: 142, hint: 'Unique experiment references', icon: FlaskConical, tone: 'blue' },
     { label: 'Yield records', value: DEMO_DOMAIN_COUNTS.yield, hint: 'Production observations', icon: Sprout, tone: 'amber' },
     { label: 'TLB records', value: DEMO_DOMAIN_COUNTS.tlb, hint: 'Disease observations', icon: Activity, tone: 'violet' },
